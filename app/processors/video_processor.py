@@ -137,7 +137,7 @@ class VideoProcessor(QObject):
             graphics_view_actions.update_graphics_view(self.main_window, pixmap, 0)
 
     def send_frame_to_virtualcam(self, frame: numpy.ndarray):
-        if self.main_window.control['SendVirtCamFramesEnableToggle'] and self.virtcam:
+        if self.virtcam:
             # Check if the dimensions of the frame matches that of the Virtcam object
             # If it doesn't match, reinstantiate the Virtcam object with new dimensions
             height, width, _ = frame.shape
@@ -199,6 +199,7 @@ class VideoProcessor(QObject):
                 else:
                     self.frame_read_timer.start(interval)
                     self.frame_display_timer.start()
+                self.enable_virtualcam()
                 self.gpu_memory_update_timer.start(5000) #Update GPU memory progressbar every 5 Seconds
 
             else:
@@ -219,6 +220,7 @@ class VideoProcessor(QObject):
             self.frame_read_timer.start(interval)
             self.frame_display_timer.timeout.connect(self.display_next_webcam_frame)
             self.frame_display_timer.start()
+            self.enable_virtualcam()
             self.gpu_memory_update_timer.start(5000) #Update GPU memory progressbar every 5 Seconds
 
 
@@ -380,6 +382,7 @@ class VideoProcessor(QObject):
                     layout_actions.enable_all_parameters_and_control_widget(self.main_window)
 
             self.recording = False #Set recording as False to make sure the next process_video() call doesnt not record the video, unless the user press the record button
+            self.disable_virtualcam()
 
             print("Clearing Cache")
             torch.cuda.empty_cache()

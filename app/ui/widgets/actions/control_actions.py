@@ -64,3 +64,16 @@ def toggle_virtualcam(main_window: 'MainWindow', toggle_value=False):
 def enable_virtualcam(main_window: 'MainWindow', backend):
     print('backend', backend)
     main_window.video_processor.enable_virtualcam(backend=backend)
+
+def change_webcam_resolution(main_window: 'MainWindow', resolution: str):
+    """Apply new webcam resolution to a running webcam capture."""
+    import cv2
+    video_processor = main_window.video_processor
+    if video_processor.file_type == 'webcam' and video_processor.media_capture:
+        try:
+            res_width, res_height = resolution.split('x')
+            video_processor.media_capture.set(cv2.CAP_PROP_FRAME_WIDTH, int(res_width))
+            video_processor.media_capture.set(cv2.CAP_PROP_FRAME_HEIGHT, int(res_height))
+            print(f"Webcam resolution changed to {resolution}")
+        except Exception as e:
+            print(f"Failed to change webcam resolution: {e}")

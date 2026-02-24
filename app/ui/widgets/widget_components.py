@@ -210,6 +210,7 @@ class TargetMediaCardButton(CardButton):
             self.media_capture = media_capture
             main_window.video_processor.fps = media_capture.get(cv2.CAP_PROP_FPS)
             main_window.video_processor.max_frame_number = max_frames_number
+            main_window.video_processor.enable_virtualcam()
 
         if frame is not None:
             main_window.scene.clear()

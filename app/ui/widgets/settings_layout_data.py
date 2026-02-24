@@ -218,9 +218,11 @@ SETTINGS_LAYOUT_DATA: LayoutDictTypes = {
         'WebcamMaxResSelection': {
             'level': 2,
             'label': 'Webcam Resolution',
-            'options': ['480x360', '640x480', '1280x720', '1920x1080', '2560x1440', '3840x2160'],
+            'options': ['320x240', '426x240', '480x270', '480x360', '512x288', '640x360', '640x480', '700x394', '700x525', '854x480', '960x540', '1280x720', '1366x768', '1400x787', '1400x1050', '1600x900', '1920x1080', '2560x1440', '3840x2160'],
             'default': '1280x720',
-            'help': 'Select the maximum resolution for webcam input.'
+            'help': 'Select the maximum resolution for webcam input.',
+            'exec_function': control_actions.change_webcam_resolution,
+            'exec_function_args': [],
         },
         'WebCamMaxFPSSelection': {
             'level': 2,
